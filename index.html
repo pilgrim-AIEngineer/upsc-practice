@@ -143,6 +143,8 @@ function build(v){
 
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
+  for(const i of e.target.elements) if(i.required&&i.tagName==='INPUT') i.value=i.value.trim();
+  if(!e.target.reportValidity()) return;
   const v={};
   for(const [k,x] of new FormData(e.target)) v[k]=x.trim();
   const g=build(v),box=$('qs');
